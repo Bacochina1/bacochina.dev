@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR" data-locale="auto">
+<head prefix="og: https://ogp.me/ns# profile: https://ogp.me/ns/profile#">
+  <meta charset="UTF-8">
+  <script id="dev-locale">
+    // Vite dev uses its history fallback. Production has a real index per locale.
+    const route = location.pathname.match(/\/(pt|en|es)\/(?:index\.html)?$/)
+    if (route && location.protocol !== 'file:') {
+      document.documentElement.dataset.locale = route[1]
+      const base = document.createElement('base')
+      base.href = '../'
+      document.head.append(base)
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9f7ef">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="description" content="Matheus Bacochina, designer UI/UX e desenvolvedor full stack. Criação de sites e aplicativos, sistemas sob medida, integrações e automações com IA. Peça um orçamento.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <title>Matheus Bacochina | Desenvolvimento de sites, sistemas e IA</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

@@ -1,26 +1,55 @@
 {
-  "$schema": "https://unpkg.com/wrangler@4.177.0/config-schema.json",
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bacochina",
-  "main": "worker/index.js",
   "compatibility_date": "2026-12-08",
-  "assets": {
-    "directory": "./site",
-    "binding": "ASSETS",
-    "html_handling": "force-trailing-slash",
-    "run_worker_first": ["/api/*"]
-  },
-  "ai": { "binding": "AI" },
-  "durable_objects": {
-    "bindings": [{ "name": "CHAT_BUDGET", "class_name": "ChatBudget" }]
-  },
-  "migrations": [
-    { "tag": "chat-v1", "new_sqlite_classes": ["ChatBudget"] }
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "bacochina.dev",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.bacochina.dev",
+      "custom_domain": true
+    }
   ],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "run_worker_first": [
+      "/api/*"
+    ],
+    "binding": "ASSETS"
+  },
+  "main": "worker/index.js",
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
   "ratelimits": [
     {
       "name": "CHAT_LIMIT",
       "namespace_id": "91753",
-      "simple": { "limit": 6, "period": 60 }
+      "simple": {
+        "limit": 6,
+        "period": 60
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CHAT_BUDGET",
+        "class_name": "ChatBudget"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "chat-v1",
+      "new_sqlite_classes": [
+        "ChatBudget"
+      ]
     }
   ]
 }

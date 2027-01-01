@@ -1,3 +1,5 @@
 * text=auto eol=lf
-/site/** -text
-/worker/index.js -text
+*.webp binary
+*.jpg binary
+*.mp3 binary
+*.woff2 binary

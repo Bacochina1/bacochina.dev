@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://bacochina.dev/">
-    <img src="site/identity/logo.svg" width="180" alt="Bacochina">
+    <img src="public/identity/logo.svg" width="180" alt="Bacochina">
   </a>
 </p>
 
@@ -20,41 +20,44 @@
 </p>
 
 <a href="https://bacochina.dev/pt/#worlds">
-  <img src="site/cover/wide.webp" alt="Cenário em pixel art do portfólio de Matheus Bacochina" width="100%">
+  <img src="public/cover/wide.webp" alt="Cenário em pixel art do portfólio de Matheus Bacochina" width="100%">
 </a>
 
-## O portfólio
+Quatro cenários em pixel art mostram design de interface, front-end, back-end e automação. O portfólio também tem uma travessia com transição do dia para a noite e um assistente que prepara um rascunho de WhatsApp a partir da conversa.
 
-Quatro cenários em pixel art transformam design de interface, front-end, back-end e automação em pequenas experiências jogáveis. O site também tem uma travessia com transição do dia para a noite e um assistente que responde sobre o portfólio e prepara uma mensagem de WhatsApp a partir da conversa.
+## Desenvolvimento
 
-O frontend publicado usa React, Vite e Canvas. O Worker da Cloudflare serve o site e responde pelas APIs de assistente e biblioteca, com Workers AI e um Durable Object para o orçamento de uso do chat.
+Use Node.js 22.12 ou mais recente.
 
-## Rodar localmente
-
-Com Node.js 22 ou mais recente e npm:
-
-```sh
+```bash
 git clone https://github.com/Bacochina1/bacochina.dev.git
 cd bacochina.dev
-npx wrangler@4.177.0 dev --local
+npm ci
+npm run dev
 ```
 
-Abra [http://localhost:8787/pt/](http://localhost:8787/pt/). O Wrangler serve os arquivos e executa o Worker. O modo local executa a biblioteca e os fluxos do chat que dispensam o modelo. Para usar o modelo em desenvolvimento, execute o Wrangler sem o argumento de modo local, com sua conta Cloudflare selecionada e acesso ao Workers AI. A rota da biblioteca está disponível em [http://localhost:8787/api/library/moon](http://localhost:8787/api/library/moon).
+O Vite recarrega os componentes e a folha de estilos conforme você edita. Acesse [localhost:5173/pt/](http://localhost:5173/pt/) para português ou use `/en/` e `/es/`.
 
-## Estrutura
+## Build e prévia
 
-| Caminho | Conteúdo |
+```bash
+npm test
+npm run build
+npm run preview
+```
+
+O build gera o site em `dist/`, com HTML pré-renderizado na raiz e nos três idiomas. A prévia em [localhost:8787](http://localhost:8787/) usa o Wrangler para servir o build e executar o Worker. Nela, a biblioteca e o rascunho determinístico do chat funcionam localmente. Respostas que usam o modelo exigem uma sessão do Wrangler com a conta Cloudflare selecionada e acesso ao Workers AI.
+
+O arquivo [`wrangler.jsonc`](wrangler.jsonc) declara os domínios e bindings do Worker. Para gerar URLs canônicas e o sitemap durante o build, defina a variável de ambiente `SITE_URL` como `https://bacochina.dev`.
+
+## Onde editar
+
+| Quero mudar | Arquivo ou pasta |
 | --- | --- |
-| [`site/`](site/) | Frontend compilado, três idiomas, sprites, cenários, fontes e áudio. |
-| [`worker/index.js`](worker/index.js) | Bundle do Worker recuperado da Cloudflare. |
-| [`wrangler.jsonc`](wrangler.jsonc) | Bindings do Worker e configuração da prévia local. |
-| [`recovered-source/`](recovered-source/) | Arquivos editáveis e testes recuperados do backup local. |
-| [`licenses/`](licenses/) | Licenças das bibliotecas e fontes incorporadas ao site. |
+| Textos, serviços e idiomas | [`src/content.js`](src/content.js) e [`src/journey.js`](src/journey.js) |
+| Página e identidade visual | [`src/main.jsx`](src/main.jsx) e [`src/style.css`](src/style.css) |
+| Cenas, controles e personagem | [`src/Stage.jsx`](src/Stage.jsx), [`src/engine.js`](src/engine.js) e [`src/actor.js`](src/actor.js) |
+| Chat e mensagem de WhatsApp | [`src/Assistant.jsx`](src/Assistant.jsx), [`src/handoff.js`](src/handoff.js) e [`worker/chat.js`](worker/chat.js) |
+| Artes e áudio | [`public/`](public/) |
 
-## Origem desta cópia
-
-O site foi recuperado de [bacochina.dev](https://bacochina.dev/) e o Worker da versão `49e198de-57a6-4750-9cf6-7bde796c66f5`, em produção desde 22 de dezembro de 2026. A cópia local do HTML omite o script de analytics injetado pela Cloudflare.
-
-O backup preservou parte dos arquivos editáveis. O projeto Vite completo e o mapa de código-fonte do frontend seguem indisponíveis, por isso a prévia usa o JavaScript e o CSS compilados de produção. Os testes em `recovered-source/` dependem dos módulos do projeto original.
-
-As trilhas originais do site foram criadas com Gemini/Lyria. O efeito de teclado usa a gravação [Corsair K95 com switches Cherry Red, de handygaber](https://freesound.org/people/handygaber/sounds/499773/), sob CC0.
+As trilhas são originais e foram criadas com Gemini/Lyria. O efeito de teclado usa uma gravação de handygaber sob CC0. [Crédito do efeito](https://freesound.org/people/handygaber/sounds/499773/).
