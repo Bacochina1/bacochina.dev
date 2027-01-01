@@ -279,4 +279,7 @@ var copy = {
     storyIntro: `Explora cuatro proyectos interactivos para ver cómo las decisiones de diseño, las consultas a bases de datos y las integraciones influyen en la experiencia de usuario.`,
   },
 }
+// Keep previews and rebuilds of this release consistent with the published footer.
+export const copyrightYear = 2026
+
 export { identity, serviceName, worlds, languages, localeFor, copy, education }

@@ -5,7 +5,7 @@ import { renderToString } from 'react-dom/server'
 import { createServer } from 'vite'
 import { characterVersion } from '../src/assets.js'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
-import { copy, identity, languages, worlds } from '../src/content.js'
+import { copy, copyrightYear, identity, languages, serviceName, worlds } from '../src/content.js'
 
 const output = new URL('../dist/', import.meta.url)
 const template = await readFile(new URL('index.html', output), 'utf8')
@@ -88,9 +88,9 @@ function metadata(c, lang, route, services) {
         inLanguage: locales.map((code) => copy[code].lang),
       },
     },
-    makesOffer: services.map(([label, description], i) => ({
+    makesOffer: services.map(([name, description]) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: worlds[i]?.name ?? label, description },
+      itemOffered: { '@type': 'Service', name, description },
     })),
   }
   const title = html(c.seoTitle)
@@ -137,7 +137,7 @@ function metadata(c, lang, route, services) {
 }
 
 // Vite resolves JSX, CSS and the same inline icons as the client build.
-const year = new Date().getFullYear()
+const year = copyrightYear
 async function renderPages() {
   const server = await createServer({
     configFile: false,
@@ -163,10 +163,7 @@ for (const [i, route] of routes.entries()) {
   const lang = route || 'pt'
   const c = copy[lang]
   const services = [
-    ...worlds.map(({ name }, i) => {
-      const [label, text] = c.list[i]
-      return [label === name ? name : name + ' · ' + label, text]
-    }),
+    ...worlds.map((world, i) => [serviceName(world, lang), c.list[i][1]]),
     ...c.services,
   ]
   if (!c.description || !c.seoTitle || c.services.length !== 2 || c.list.length !== worlds.length) {

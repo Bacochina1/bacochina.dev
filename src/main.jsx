@@ -1,5 +1,5 @@
 import './style.css'
-import { languages, localeFor, identity, copy, worlds, serviceName, education } from './content.js'
+import { languages, localeFor, identity, copy, worlds, serviceName, education, copyrightYear } from './content.js'
 import { url } from './assets.js'
 import { watchCursors } from './cursors.js'
 import { watchScroll } from './scroll.js'
@@ -136,7 +136,7 @@ function Explore({ c: words }) {
     </a>
   )
 }
-function App({ route = '', year = new Date().getFullYear() }) {
+function App({ route = '', year = copyrightYear }) {
   let localized = !!route,
     [anchorBase, setAnchorBase] = React.useState(route ? './' + route + '/' : ''),
     anchor = (e) => anchorBase + '#' + e

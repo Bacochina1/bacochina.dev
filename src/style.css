@@ -1893,7 +1893,6 @@ article:has(.order-chat[data-step="4"]) .build-steps li {
   fill: currentColor;
 }
 .flow-step span.icon-shadow {
-  -webkit-mask: var(--shape) center / calc(100% - 1.3cqw) no-repeat;
   mask: var(--shape) center / calc(100% - 1.3cqw) no-repeat;
   background: currentColor;
 }
